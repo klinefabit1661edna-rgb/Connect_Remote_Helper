@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.example.remoteserver'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.remoteserver"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "0.1.0"
+    }
+
+    buildTypes {
+        debug {
+            // Debug build: unsigned, installable via `adb install`
+            // or by enabling "unknown sources" for the target user
+            debuggable true
+        }
+        release {
+            minifyEnabled false
+            // Release signing is added later once we introduce
+            // GitHub Secrets for the keystore (step 2).
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'com.google.android.material:material:1.12.0'
+}
